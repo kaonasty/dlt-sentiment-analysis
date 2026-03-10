@@ -1,0 +1,39 @@
+# Data
+data/
+*.parquet
+*.arrow
+
+# Results
+results/
+*.pt
+*.joblib
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Model checkpoints
+**/bert_checkpoints/
+**/bert_finetuned/

@@ -1,0 +1,67 @@
+# ============================================================
+# DLT Sentiment Analysis — Configuration
+# ============================================================
+
+# General
+seed: 42
+target_column: "market_direction"
+text_column: "text"
+label_map:
+  bullish: 0
+  bearish: 1
+  neutral: 2
+
+# Data
+dataset_name: "ExponentialScience/DLT-Sentiment-News"
+data_cache_dir: "./data"
+train_ratio: 0.70
+val_ratio: 0.15
+test_ratio: 0.15
+
+# Approach 1: TF-IDF + Logistic Regression
+tfidf:
+  max_features: 10000
+  ngram_range: [1, 2]
+  max_iter: 1000
+
+# Approach 2: LSTM
+lstm:
+  vocab_size: 20000
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 2
+  bidirectional: true
+  dropout: 0.3
+  max_len: 128
+  batch_size: 64
+  epochs: 10
+  learning_rate: 0.001
+  patience: 3  # early stopping
+
+# Approach 3: BERT Fine-tune
+bert:
+  model_name: "bert-base-uncased"
+  max_len: 128
+  batch_size: 16
+  epochs: 3
+  learning_rate: 0.00002
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+
+# Approach 4: LLM Zero-Shot
+llm_zeroshot:
+  model_name: "facebook/bart-large-mnli"
+  candidate_labels: ["bullish", "bearish", "neutral"]
+  batch_size: 8
+  max_samples: 500  # limit test samples (zero-shot is slow)
+
+# Approach 5: Visualization
+visualization:
+  pca_components_2d: 2
+  pca_components_3d: 3
+  tsne_perplexity: 30
+  tsne_n_iter: 1000
+  max_samples_viz: 2000  # limit samples for faster viz
+
+# Results
+results_dir: "./results"
