@@ -65,7 +65,6 @@ def train_tfidf_logreg(config: dict = None):
         max_iter=tfidf_cfg["max_iter"],
         class_weight="balanced",
         solver="lbfgs",
-        multi_class="multinomial",
         random_state=config["seed"],
     )
     model.fit(X_train_tfidf, y_train)
